@@ -1,0 +1,194 @@
+@if (!loading && course) {
+  <div class="dashboard-content-page course-view-page">
+    <div class="breadcrumb">
+      <a routerLink="/dashboard/browse-courses"> Browse Courses </a>
+      <mat-icon>chevron_right</mat-icon>
+      <span>{{ course.title }}</span>
+    </div>
+    <div class="course-layout">
+      <div class="course-main">
+        <mat-card class="hero-card">
+          <div class="hero">
+            <div class="hero-image">
+              <img [src]="thumbnailUrl" [alt]="course.title" />
+            </div>
+            <div class="hero-content">
+              <div class="course-heading">
+                <h1>{{ course.title }}</h1>
+                <p>
+                  {{ course.shortDescription }}
+                </p>
+              </div>
+              <div class="course-ownership-details">
+                <div class="course-ownership">
+                  <mat-icon>account_tree</mat-icon>
+                  <strong>
+                    {{ course.owningDepartmentName }}
+                  </strong>
+                </div>
+                <div class="course-ownership">
+                  <mat-icon>person</mat-icon>
+                  <span>Created By&nbsp;</span>
+                  <strong>
+                    {{ course.publisherName }}
+                  </strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+        <div class="section-card">
+          <h2>About this course</h2>
+          <p>
+            {{ course.description }}
+          </p>
+          @if (course.skills.length) {
+            <h3>Skills you will gain</h3>
+            <div>
+              @for (skill of course.skills; track skill.id) {
+                <mat-chip
+                  ngClass="skill-chip"
+                  #tooltip="matTooltip"
+                  [matTooltip]="
+                    skill.skill.description == '' ||
+                    skill.skill.description == null
+                      ? 'No Description'
+                      : skill.skill.description
+                  "
+                  [matTooltipClass]="'skill-icon-tooltip'"
+                  matTooltipPosition="above"
+                  matTooltipHideDelay="3"
+                >
+                  <img
+                    class="skill-icon"
+                    [src]="getSkillIconUrl(skill.skill.id)"
+                    alt="no image ......"
+                  />
+                  <span class="content">
+                    {{ skill.skill.name }}
+                    ·
+                    <span [ngClass]="skill.skillLevel.toLowerCase()">{{
+                      skill.skillLevel | titlecase
+                    }}</span>
+                  </span>
+                </mat-chip>
+              }
+            </div>
+          }
+        </div>
+        <mat-divider></mat-divider>
+        <div class="section-card">
+          <h2>Course Curriculum</h2>
+          <mat-accordion multi>
+            @for (module of course.modules; track module.id) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <mat-icon class="module-icon"> view_module </mat-icon>
+                    {{ module.title }}
+                  </mat-panel-title>
+                  <mat-panel-description>
+                    {{ module.estimatedDurationSeconds | duration }}
+                  </mat-panel-description>
+                </mat-expansion-panel-header>
+                <mat-list>
+                  <div class="description">
+                    {{ module.description }}
+                  </div>
+                  @for (content of module.contents; track content.id) {
+                    <mat-divider></mat-divider>
+                    <mat-list-item>
+                      <mat-icon
+                        matListItemIcon
+                        [matTooltip]="
+                          content.contentType === 'VIDEO'
+                            ? 'Video Content'
+                            : content.contentType === 'DOCUMENT'
+                              ? 'Document Content'
+                              : 'Rich Text Content'
+                        "
+                      >
+                        {{
+                          content.contentType === "VIDEO"
+                            ? "play_circle"
+                            : content.contentType === "DOCUMENT"
+                              ? "description"
+                              : "article"
+                        }}
+                      </mat-icon>
+                      <div matListItemTitle class="content-title">
+                        {{ content.title }}
+                        {{ " · " }}
+                        <span class="content-duration">
+                          {{ content.estimatedDurationSeconds | duration }}
+                        </span>
+                      </div>
+                      <div matListItemLine>
+                        {{ content.description }}
+                      </div>
+                    </mat-list-item>
+                  }
+                </mat-list>
+              </mat-expansion-panel>
+            }
+          </mat-accordion>
+        </div>
+      </div>
+      <div class="course-sidebar">
+        <mat-card class="sidebar-card">
+          <button
+            mat-flat-button
+            color="primary"
+            class="full-width"
+            [disabled]="disableActionButton"
+            (click)="onAction()"
+          >
+            {{ actionLabel }}
+          </button>
+          <mat-divider></mat-divider>
+          <div class="sidebar-info">
+            <div class="item">
+              <mat-icon>school</mat-icon>
+              <span>Level</span>
+              <strong>
+                {{ course.level | titlecase }}
+              </strong>
+            </div>
+            <div class="item">
+              <mat-icon>schedule</mat-icon>
+              <span>Duration</span>
+              <strong>
+                {{ course.estimatedDurationSeconds | duration }}
+              </strong>
+            </div>
+            <div class="item">
+              <mat-icon>menu_book</mat-icon>
+              <span>Modules</span>
+              <strong>
+                {{ course.totalModules }}
+              </strong>
+            </div>
+            <div class="item">
+              <mat-icon>visibility</mat-icon>
+              <span>Visibility</span>
+              <strong>
+                {{ course.visibility | titlecase }}
+              </strong>
+            </div>
+            <div class="item">
+              <mat-icon>calendar_today</mat-icon>
+              <span>Published On</span>
+              <strong>
+                {{ course.publishedAt | date }}
+              </strong>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+}

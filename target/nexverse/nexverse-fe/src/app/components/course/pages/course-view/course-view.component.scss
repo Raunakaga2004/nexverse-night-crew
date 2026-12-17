@@ -1,0 +1,271 @@
+:host {
+  display: block;
+}
+.course-view-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.skill-icon {
+  width: 30px;
+  .skill-icon-tooltip {
+    --mdc-plain-tooltip-container-color: #1a6ef5;
+    --mdc-plain-tooltip-supporting-text-color: white;
+  }
+}
+mat-chip {
+  border-radius: 4px;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  a {
+    color: #4b5563;
+    text-decoration: none;
+    font-weight: 500;
+    &:hover {
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+  span {
+    color: #4b5563;
+  }
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: #9ca3af;
+  }
+}
+.course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+.course-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.hero-card {
+  padding: 1.5rem;
+  border-radius: 16px;
+}
+.hero {
+  display: flex;
+  gap: 1.5rem;
+}
+.hero-image {
+  width: 320px;
+  flex-shrink: 0;
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    background: #f3f4f6;
+  }
+}
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  .course-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    p {
+      margin: 0;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+  }
+  .course-ownership-details {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.5rem;
+    .course-ownership {
+      display: flex;
+      align-items: center;
+      mat-icon {
+        color: var(--color-primary);
+        margin-right: 4px;
+      }
+    }
+  }
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+.badge {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.stats-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-radius: 16px;
+  .stat {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    mat-icon {
+      color: #d97959;
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+    }
+    label {
+      display: block;
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+    strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #111827;
+    }
+  }
+}
+.section-card {
+  border-radius: 4px;
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  h3 {
+    margin: 2rem 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  p {
+    color: #4b5563;
+    line-height: 1.8;
+  }
+}
+mat-chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+mat-chip {
+  background: #f3f4f6;
+}
+mat-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+mat-expansion-panel {
+  border-radius: 4px;
+  overflow: hidden;
+}
+mat-expansion-panel-header {
+  height: 64px;
+}
+mat-list-item {
+  height: 56px;
+  mat-icon {
+    color: var(--color-primary);
+  }
+}
+.course-sidebar {
+  position: sticky;
+  top: 1.5rem;
+}
+.sidebar-card {
+  border-radius: 16px;
+  padding: 1.5rem;
+  h3 {
+    margin: 0;
+    color: #374151;
+    font-size: 1rem;
+  }
+  h2 {
+    margin: 0.75rem 0 1.5rem;
+    font-size: 2rem;
+    color: #16a34a;
+  }
+  .full-width {
+    width: 100%;
+    height: 46px;
+  }
+  mat-divider {
+    margin: 1.5rem 0;
+  }
+}
+mat-panel-title {
+  mat-icon {
+    color: var(--color-primary);
+    margin-right: 20px;
+  }
+}
+.sidebar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  .item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    mat-icon {
+      grid-row: span 4;
+      color: var(--color-primary);
+    }
+    span {
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    strong {
+      color: #111827;
+      font-weight: 600;
+    }
+  }
+}
+mat-list {
+  mat-divider {
+    margin-top: 10px;
+  }
+}
+.content-duration {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+.loading-container {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.description {
+  color: #6b7280;
+  font-size: 0.9rem;
+}

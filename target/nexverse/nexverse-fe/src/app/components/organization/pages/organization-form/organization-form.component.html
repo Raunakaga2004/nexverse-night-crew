@@ -1,0 +1,362 @@
+<div class="form-page">
+  <h2>
+    {{ isEdit ? "Edit Organization" : "Create Organization" }}
+  </h2>
+
+  <ng-template #organizationFormTemplate let-form="form">
+    <div [formGroup]="form">
+      <div class="section">
+        <div class="grid-container">
+          <div class="basic-details-form-fields">
+            <mat-form-field appearance="outline">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name" />
+              <mat-hint align="end">
+                {{ nameControl?.value.length }}/100
+              </mat-hint>
+
+              @if (nameControl?.hasError("required") && nameControl!.touched) {
+                <mat-error>Name is required.</mat-error>
+              } @else if (
+                (nameControl?.hasError("minlength") ||
+                  nameControl?.hasError("maxlength")) &&
+                nameControl!.touched
+              ) {
+                <mat-error>
+                  Name must be between 2 and 100 characters.
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <div class="email-phone">
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" formControlName="email" />
+
+                @if (
+                  emailControl?.hasError("required") && emailControl!.touched
+                ) {
+                  <mat-error>Email is required.</mat-error>
+                } @else if (
+                  emailControl?.hasError("email") && emailControl!.touched
+                ) {
+                  <mat-error>Enter a valid email address.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Phone Number</mat-label>
+                <input matInput formControlName="phone" />
+
+                @if (
+                  phoneControl?.hasError("required") && phoneControl!.touched
+                ) {
+                  <mat-error>Phone number is required.</mat-error>
+                } @else if (
+                  phoneControl?.hasError("pattern") && phoneControl!.touched
+                ) {
+                  <mat-error>Enter a valid phone number.</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Address</mat-label>
+              <textarea matInput rows="2" formControlName="address"></textarea>
+
+              @if (
+                addressControl?.hasError("required") && addressControl!.touched
+              ) {
+                <mat-error>Address is required.</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="locations-grid-fields">
+              <mat-form-field appearance="outline">
+                <mat-label>Country</mat-label>
+                <input matInput formControlName="country" />
+
+                @if (
+                  countryControl?.hasError("required") &&
+                  countryControl!.touched
+                ) {
+                  <mat-error>Country is required.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>State</mat-label>
+                <input matInput formControlName="state" />
+
+                @if (
+                  stateControl?.hasError("required") && stateControl!.touched
+                ) {
+                  <mat-error>State is required.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>City</mat-label>
+                <input matInput formControlName="city" />
+
+                @if (
+                  cityControl?.hasError("required") && cityControl!.touched
+                ) {
+                  <mat-error>City is required.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Zip Code</mat-label>
+                <input matInput formControlName="zipCode" />
+
+                @if (
+                  zipCodeControl?.hasError("required") &&
+                  zipCodeControl!.touched
+                ) {
+                  <mat-error>Zip code is required.</mat-error>
+                }
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="upload-file">
+            <mat-label>
+              Upload Logo
+              <span class="required-asterisk">*</span>
+            </mat-label>
+
+            <app-file-upload
+              accept=""
+              label="Drag & Drop Logo Image"
+              hint="or click to browse"
+              (fileSelected)="onLogoSelected($event)"
+              [file]="logoFile"
+            >
+            </app-file-upload>
+
+            <mat-hint>PNG, JPG, JPEG or SVG only • Maximum 5 MB</mat-hint>
+
+            @if (logoControl?.hasError("required") && logoControl!.touched) {
+              <mat-error>Logo is required.</mat-error>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  @if (isEdit) {
+    <form [formGroup]="organizationForm" class="edit-form">
+      <ng-container
+        [ngTemplateOutlet]="organizationFormTemplate"
+        [ngTemplateOutletContext]="{ form: organizationForm }"
+      >
+      </ng-container>
+
+      <div class="actions">
+        <button
+          mat-button
+          routerLink="/dashboard/organizations"
+          [disabled]="isSubmitting"
+        >
+          Cancel
+        </button>
+
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="submit()"
+          [disabled]="organizationForm.invalid || isSubmitting"
+        >
+          @if (isSubmitting) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            Update Organization
+          }
+        </button>
+      </div>
+    </form>
+  } @else {
+    <mat-stepper linear>
+      <mat-step [stepControl]="organizationForm">
+        <form [formGroup]="organizationForm">
+          <ng-template matStepLabel>
+            <div class="step-label">
+              <mat-icon>apartment</mat-icon>
+              Organization
+            </div>
+          </ng-template>
+
+          <ng-container
+            [ngTemplateOutlet]="organizationFormTemplate"
+            [ngTemplateOutletContext]="{ form: organizationForm }"
+          >
+          </ng-container>
+
+          <div class="actions">
+            <button mat-button routerLink="/dashboard/organizations">
+              Cancel
+            </button>
+
+            <button
+              mat-flat-button
+              color="primary"
+              matStepperNext
+              [disabled]="organizationForm.invalid"
+            >
+              Next
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <mat-step [stepControl]="adminForm">
+        <form [formGroup]="adminForm">
+          <ng-template matStepLabel>
+            <div class="step-label">
+              <mat-icon>person</mat-icon>
+              Admin
+            </div>
+          </ng-template>
+          <div class="admin-form-detail-form-layout">
+            <div class="section">
+              <div class="grid-container">
+                <div class="admin-form-fields">
+                  <mat-form-field appearance="outline">
+                    <mat-label>First Name</mat-label>
+                    <input matInput formControlName="firstName" />
+                    @if (
+                      adminFirstNameControl?.hasError("required") &&
+                      adminFirstNameControl!.touched
+                    ) {
+                      <mat-error> First name is required. </mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Last Name</mat-label>
+                    <input matInput formControlName="lastName" />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="email" />
+                    @if (
+                      adminEmailControl?.hasError("required") &&
+                      adminEmailControl!.touched
+                    ) {
+                      <mat-error> Email is required. </mat-error>
+                    } @else if (
+                      adminEmailControl?.hasError("email") &&
+                      adminEmailControl!.touched
+                    ) {
+                      <mat-error> Enter a valid email address. </mat-error>
+                    }
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Phone Number</mat-label>
+                    <input matInput formControlName="phone" />
+                    @if (
+                      adminPhoneControl?.hasError("required") &&
+                      adminPhoneControl!.touched
+                    ) {
+                      <mat-error> Phone number is required. </mat-error>
+                    } @else if (
+                      adminPhoneControl?.hasError("pattern") &&
+                      adminPhoneControl!.touched
+                    ) {
+                      <mat-error> Enter a valid phone number. </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+                <mat-card class="info-card">
+                  <div class="info-card-content">
+                    <mat-card-title>
+                      <mat-icon>info_outline</mat-icon>
+                      Account Invitation
+                    </mat-card-title>
+                    <mat-card-content>
+                      <p>
+                        An invitation email will be sent to the administrator at
+                        <strong>{{
+                          adminEmailControl?.value === ""
+                            ? "admin email"
+                            : adminEmailControl?.value
+                        }}</strong
+                        >.
+                      </p>
+                      <p>
+                        They will be able to set their password and login after
+                        that.
+                      </p>
+                    </mat-card-content>
+                  </div>
+                </mat-card>
+              </div>
+              <mat-divider></mat-divider>
+              <section class="summary-card">
+                <div class="section-heading">
+                  <div class="section-heading__icon">
+                    <mat-icon>apartment</mat-icon>
+                  </div>
+
+                  <div>
+                    <h3>Organization Summary</h3>
+                    <p>Review the organization details before creating it.</p>
+                  </div>
+                </div>
+
+                <div class="summary-grid">
+                  <div class="summary-item">
+                    <span class="summary-item__label">Organization Name</span>
+                    <span class="summary-item__value">
+                      {{ nameControl?.value || "—" }}
+                    </span>
+                  </div>
+
+                  <div class="summary-item">
+                    <span class="summary-item__label">Email</span>
+                    <span class="summary-item__value">
+                      {{ emailControl?.value || "—" }}
+                    </span>
+                  </div>
+
+                  <div class="summary-item">
+                    <span class="summary-item__label">Phone</span>
+                    <span class="summary-item__value">
+                      {{ phoneControl?.value || "—" }}
+                    </span>
+                  </div>
+
+                  <div class="summary-item">
+                    <span class="summary-item__label">Location</span>
+                    <span class="summary-item__value location-preview">
+                      {{ getOrganizationLocation() || "-" }}
+                    </span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="final-actions">
+              <button mat-button matStepperPrevious [disabled]="isSubmitting">
+                Back
+              </button>
+              <button
+                mat-flat-button
+                color="primary"
+                (click)="submit()"
+                [disabled]="adminForm.invalid || isSubmitting"
+              >
+                @if (isSubmitting) {
+                  <mat-spinner diameter="20"></mat-spinner>
+                } @else {
+                  {{ "Create" }}
+                }
+              </button>
+            </div>
+          </div>
+        </form>
+      </mat-step>
+    </mat-stepper>
+  }
+</div>

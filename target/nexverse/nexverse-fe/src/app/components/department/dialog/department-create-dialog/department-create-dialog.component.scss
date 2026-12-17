@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+h2 {
+  padding-left: 24px;
+  padding-top: 12px;
+}
+
+mat-dialog-content {
+  min-width: 420px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-dialog-actions {
+  gap: 12px;
+}
+
+button[mat-flat-button] {
+  min-width: 110px;
+}
+
+mat-spinner {
+  margin: 0 auto;
+}
+
+.dialog-box {
+  border-radius: 4px;
+}

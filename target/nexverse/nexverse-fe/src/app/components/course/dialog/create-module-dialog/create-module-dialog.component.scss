@@ -1,0 +1,22 @@
+.full-width {
+  width: 100%;
+  margin-bottom: 10px;
+}
+h2{
+  padding-left: 24px;
+  padding-top: 12px;
+}
+mat-dialog-content {
+  min-width: 500px;
+  overflow-y: none;
+  height: 300px;
+}
+form {
+  height: 100%;
+  overflow-y: none;
+}
+span {
+  padding-left: 10px;
+  font-size: 16px;
+  color: #4f4f4f;
+}

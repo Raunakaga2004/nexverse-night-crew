@@ -6,12 +6,12 @@ Built for the WeMakeDevs Night Shift hackathon (Dec 17 to 23, 2026).
 
 ## Layout
 
-- `target/nexverse` - the target codebase, linked as a git submodule. The agents' fixes go to Nexverse as their own pull requests; this repo never copies its code.
+- `target/nexverse` - a copy of the [Nexverse](https://github.com/Raunakaga2004/nexverse) code (Spring Boot backend in `nexverse/`, Angular frontend in `nexverse-fe/`), taken from commit `5c2fc7c`. This is the codebase the agents work on. Exclude it from this repo's own SonarQube analysis.
 
 ## Getting the code
 
 ```
-git clone --recurse-submodules https://github.com/Raunakaga2004/nexverse-night-crew
+git clone https://github.com/Raunakaga2004/nexverse-night-crew
 ```
 
 Setup and run steps will be added as the crew is built.

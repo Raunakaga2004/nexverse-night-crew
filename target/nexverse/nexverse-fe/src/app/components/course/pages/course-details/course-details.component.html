@@ -1,0 +1,324 @@
+<div class="dashboard-content-page page">
+  <div class="breadcrumb">
+    <a routerLink="/dashboard/courses"> Courses </a>
+    <mat-icon>chevron_right</mat-icon>
+    <span>{{ course?.title }}</span>
+  </div>
+  <div class="page-header">
+    <div class="header-left">
+      <img class="thumbnail" [src]="thumbnailUrl" alt="Course Thumbnail" />
+      <div class="course-info">
+        <div class="title-row">
+          <h1>{{ course?.title }}</h1>
+          <mat-chip [ngClass]="course?.status?.toLowerCase()">
+            {{ course?.status | titlecase}}
+          </mat-chip>
+        </div>
+        <p class="description">
+          {{ course?.shortDescription }}
+        </p>
+      </div>
+    </div>
+    <div class="header-actions">
+      @if (currentDepartmentId === course?.owningDepartmentId) {
+        @if (course?.status === "DRAFT") {
+          <button mat-stroked-button (click)="editCourse()">
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
+        }
+        @if (course?.status === "DRAFT") {
+          <button mat-flat-button color="primary" (click)="publishCourse()">
+            <mat-icon>publish</mat-icon>
+            Publish
+          </button>
+        }
+        @if (course?.status === "PUBLISHED") {
+          <button mat-stroked-button color="warn" (click)="archiveCourse()">
+            <mat-icon>archive</mat-icon>
+            Archive
+          </button>
+        }
+        @if (course?.status === "ARCHIVED") {
+          <button mat-stroked-button color="warn" (click)="restoreCourse()">
+            <mat-icon>restore</mat-icon>
+            Restore
+          </button>
+        }
+      } @else if (!course?.hasAccess && currentDepartmentId) {
+        @if (course!.requestStatus == "PENDING") {
+          <button mat-flat-button disabled="true">
+            <mat-icon>hourglass_top</mat-icon>
+            <span>Request Pending</span>
+          </button>
+        } @else if (course!.requestStatus == "REJECTED") {
+          <button
+            mat-flat-button
+            (click)="requestForOtherDepartementCourse(course!)"
+          >
+            <mat-icon>lock_open</mat-icon>
+            <span>Request Again</span>
+          </button>
+        } @else {
+          <button
+            mat-flat-button
+            (click)="requestForOtherDepartementCourse(course!)"
+          >
+            <mat-icon>lock_open</mat-icon>
+            <span>Request Access</span>
+          </button>
+        }
+      }
+    </div>
+  </div>
+  <mat-tab-group animationDuration="0ms" [selectedIndex]="selectedTabIndex">
+    <mat-tab label="Overview">
+      <div class="overview-section">
+        <div class="info-grid">
+          <mat-card appearance="outlined" class="card-general">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>info_outline</mat-icon>
+                General
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="field">
+                <span>
+                  <mat-icon>lock</mat-icon>
+                  Access Type
+                </span>
+                <strong>
+                  @if (course?.accessType === "REQUEST_REQUIRED") {
+                    Request Required
+                  } @else {
+                    {{ course?.accessType | titlecase }}
+                  }
+                </strong>
+              </div>
+              <div class="field">
+                <span>
+                  <mat-icon>bar_chart</mat-icon>
+                  Course Level
+                </span>
+                <strong>{{ course?.level | titlecase }}</strong>
+              </div>
+              <div class="field">
+                <span>
+                  <mat-icon>visibility</mat-icon>
+                  Visibility
+                </span>
+                <strong>{{ course?.visibility | titlecase }}</strong>
+              </div>
+              <div class="field">
+                <span>
+                  <mat-icon>schedule</mat-icon>
+                  Duration
+                </span>
+                <strong>{{
+                  course?.estimatedDurationSeconds | duration
+                }}</strong>
+              </div>
+              <div class="field">
+                <span>
+                  <mat-icon>calendar_today</mat-icon>
+                  Created At
+                </span>
+                <strong>{{ course?.createdAt | date }}</strong>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <mat-card appearance="outlined" class="card-description">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>description</mat-icon>
+                Description
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="content-description">
+              {{ course?.description }}
+            </mat-card-content>
+          </mat-card>
+        </div>
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>auto_awesome</mat-icon>
+              Skills
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            @for (skill of course?.courseSkills; track skill.id) {
+              <mat-chip
+                ngClass="skill-chip"
+                #tooltip="matTooltip"
+                [matTooltip]="
+                  skill.skill.description == '' ||
+                  skill.skill.description == null
+                    ? 'No Description'
+                    : skill.skill.description
+                "
+                [matTooltipClass]="'skill-icon-tooltip'"
+                matTooltipPosition="above"
+                matTooltipHideDelay="3"
+              >
+                <img
+                  class="skill-icon"
+                  [src]="getSkillIconUrl(skill.skill.id)"
+                  alt="no image ......"
+                />
+                <span class="content">
+                  {{ skill.skill.name }}
+                  ·
+                  <span [ngClass]="skill.skillLevel.toLowerCase()">{{
+                    skill.skillLevel | titlecase
+                  }}</span>
+                </span>
+              </mat-chip>
+            }
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+    <mat-tab label="Modules">
+      <div class="modules-section">
+        <div class="section-header">
+          @if (course?.status === "DRAFT" && currentDepartmentId) {
+            <div class="header-actions">
+              @if (!reorderMode) {
+                <button mat-stroked-button (click)="startReordering()">
+                  <mat-icon>swap_vert</mat-icon>
+                  Reorder
+                </button>
+                <button mat-flat-button color="primary" (click)="addModule()">
+                  <mat-icon>add</mat-icon>
+                  Add Module
+                </button>
+              } @else {
+                <button mat-button (click)="cancelReordering()">Cancel</button>
+                <button
+                  mat-flat-button
+                  color="primary"
+                  [disabled]="!hasOrderChanged || savingOrder"
+                  (click)="saveOrder()"
+                >
+                  @if (savingOrder) {
+                    <mat-spinner diameter="18"></mat-spinner>
+                  } @else {
+                    <mat-icon>save</mat-icon>
+                  }
+                  Save Order
+                </button>
+              }
+            </div>
+          }
+        </div>
+        @if (loading) {
+          <div class="loading-container">
+            <mat-spinner diameter="40"></mat-spinner>
+          </div>
+        } @else {
+          <mat-accordion
+            class="module-accordion"
+            multi
+            cdkDropList
+            [cdkDropListData]="displayedModules"
+            (cdkDropListDropped)="onModuleDrop($event)"
+          >
+            @for (module of displayedModules; track module.id; let i = $index) {
+              <mat-expansion-panel
+                cdkDrag
+                [cdkDragDisabled]="!reorderMode"
+                [disabled]="reorderMode"
+                class="module-accordian-item"
+              >
+                <mat-expansion-panel-header>
+                  @if (reorderMode) {
+                    <div class="drag-handle" cdkDragHandle>
+                      <mat-icon>drag_indicator</mat-icon>
+                    </div>
+                  }
+                  <div class="module-position">
+                    {{ i + 1 }}
+                  </div>
+                  <mat-panel-title>
+                    <mat-icon>view_module</mat-icon>
+                    <span>
+                      {{ module.title }}
+                    </span>
+                  </mat-panel-title>
+                  <mat-panel-description>
+                    @if (module.contents.length != 0) {
+                      <span>
+                        {{ module.contents.length }}
+                        {{
+                          module.contents.length === 1 ? "Content" : "Contents"
+                        }}
+                      </span>
+                      <span
+                        >&nbsp;|
+                        {{ module.estimatedDurationSeconds | duration }}</span
+                      >
+                    } @else {
+                      No Content
+                    }
+                  </mat-panel-description>
+                </mat-expansion-panel-header>
+                @if (!reorderMode) {
+                  <div class="module-content">
+                    @if (module.description) {
+                      <div class="module-description">
+                        {{ module.description }}
+                      </div>
+                    }
+                    <div class="module-actions">
+                      <button
+                        mat-icon-button
+                        matTooltip="View Module"
+                        (click)="manageContents(module)"
+                      >
+                        <mat-icon>visibility</mat-icon>
+                      </button>
+                      @if (course?.status === "DRAFT" && currentDepartmentId) {
+                        <button
+                          mat-icon-button
+                          matTooltip="Edit Module"
+                          (click)="editModule(module)"
+                        >
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                        <button
+                          mat-icon-button
+                          matTooltip="Delete Module"
+                          (click)="deleteModule(module)"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+                @if (reorderMode) {
+                  <ng-template cdkDragPreview>
+                    <div class="module-drag-preview">
+                      <div class="drag-handle">
+                        <mat-icon>drag_indicator</mat-icon>
+                      </div>
+                      <div class="module-position">
+                        {{ i + 1 }}
+                      </div>
+                      <mat-icon class="module-icon"> view_module </mat-icon>
+                      <div class="module-title">
+                        {{ module.title }}
+                      </div>
+                    </div>
+                  </ng-template>
+                }
+              </mat-expansion-panel>
+            }
+          </mat-accordion>
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

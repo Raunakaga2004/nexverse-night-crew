@@ -1,0 +1,61 @@
+<div class="dialog-content">
+  <div class="employee-header">
+    <div class="avatar-wrapper">
+      <div class="avatar">
+        @if (profileImageUrl) {
+          <img [src]="profileImageUrl" alt="Profile Image" class="profile-image" />
+        } @else {
+          {{ initials }}
+        }
+      </div>
+      <label class="avatar-edit-overlay">
+        @if (uploading) {
+          <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+          <mat-icon>edit</mat-icon>
+        }
+        <input hidden type="file" accept="image/png,image/jpeg" (change)="onImageSelected($event)" />
+      </label>
+    </div>
+    <div class="employee-summary">
+      <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+    </div>
+  </div>
+  <mat-divider></mat-divider>
+  <div class="emp-details">
+    <section class="details-section">
+      <h3>Profile Information</h3>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Email</span>
+          <span class="detail-value">{{ user.email | lowercase }}</span>
+        </div>
+        @if (user.phoneNumber) {
+          <div class="detail-item">
+            <span class="detail-label">Phone Number</span>
+            <span class="detail-value">{{ user.phoneNumber }}</span>
+          </div>
+        }
+        <div class="detail-item">
+          <span class="detail-label">Role</span>
+          <span class="detail-value">{{ user.role | titlecase }}</span>
+        </div>
+        @if (user.organizationName) {
+          <div class="detail-item">
+            <span class="detail-label">Organization</span>
+            <span class="detail-value">{{ user.organizationName }}</span>
+          </div>
+        }
+        @if (user.departmentName) {
+          <div class="detail-item">
+            <span class="detail-label">Department</span>
+            <span class="detail-value">{{ user.departmentName }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+  <div class="close-button">
+    <button mat-flat-button mat-dialog-close>Close</button>
+  </div>
+</div>
